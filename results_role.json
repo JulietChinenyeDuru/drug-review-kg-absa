@@ -54,6 +54,20 @@
         "Symptom": 0.3914,
         "Finding": 0.3114
       }
+    },
+    "bert_embed": {
+      "macro_f1": 0.461,
+      "macro_f1_by_bucket": {
+        "unseen": 0.4413,
+        "rare_1_4": 0.4075,
+        "frequent_5plus": 0.4691
+      },
+      "f1_per_role": {
+        "ADR": 0.8772,
+        "Disease": 0.2791,
+        "Symptom": 0.4022,
+        "Finding": 0.2853
+      }
     }
   }
 }
