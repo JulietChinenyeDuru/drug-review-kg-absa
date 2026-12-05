@@ -1,0 +1,19 @@
+{
+  "documents": 1250,
+  "mentions": 9111,
+  "mentions_by_type": {
+    "ADR": 6318,
+    "Drug": 1800,
+    "Finding": 435,
+    "Disease": 283,
+    "Symptom": 275
+  },
+  "mentions_with_snomed_link": 8663,
+  "mentions_with_multiple_concepts": 253,
+  "sct_lines_without_typed_match": 0,
+  "distinct_snomed_concepts": 1045,
+  "distinct_snomed_concepts_in_ADRs": 804,
+  "concepts_seen_once": 439,
+  "concepts_seen_2_to_4_times": 319,
+  "concepts_seen_5_or_more": 287
+}
