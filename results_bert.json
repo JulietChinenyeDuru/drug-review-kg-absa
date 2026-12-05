@@ -1,0 +1,62 @@
+{
+  "model": "emilyalsentzer/Bio_ClinicalBERT",
+  "max_len": 128,
+  "side_effects": {
+    "majority": {
+      "macro_f1": 0.0983,
+      "ci95": [
+        0.0916,
+        0.1047
+      ],
+      "qwk": 0.0,
+      "mae": 0.9526
+    },
+    "tfidf_logreg": {
+      "macro_f1": 0.5379,
+      "ci95": [
+        0.5062,
+        0.5697
+      ],
+      "qwk": 0.7091,
+      "mae": 0.5558
+    },
+    "bert_embed_logreg": {
+      "macro_f1": 0.5064,
+      "ci95": [
+        0.475,
+        0.5387
+      ],
+      "qwk": 0.6843,
+      "mae": 0.6081
+    }
+  },
+  "effectiveness": {
+    "majority": {
+      "macro_f1": 0.114,
+      "ci95": [
+        0.1075,
+        0.1202
+      ],
+      "qwk": 0.0,
+      "mae": 1.1271
+    },
+    "tfidf_logreg": {
+      "macro_f1": 0.4385,
+      "ci95": [
+        0.4035,
+        0.4726
+      ],
+      "qwk": 0.5158,
+      "mae": 0.7672
+    },
+    "bert_embed_logreg": {
+      "macro_f1": 0.3759,
+      "ci95": [
+        0.344,
+        0.4092
+      ],
+      "qwk": 0.4432,
+      "mae": 0.9214
+    }
+  }
+}
