@@ -31,6 +31,21 @@ QWK = quadratic weighted kappa (higher is better). MAE = mean absolute error in 
 Most concepts are rare, which motivates using the SNOMED CT hierarchy to help with concepts seen few times in training.
 CADEC is not redistributed here; download it from the CSIRO Data Access Portal and run cadec_reader.py.
 
+## Concept-role task on CADEC (5-fold CV grouped by review)
+
+Predict whether each condition mention is an adverse drug reaction (ADR), Disease, Symptom or Finding.
+Macro-F1 overall and by how often the mention's SNOMED CT concept appeared in training
+(test mentions: unseen 819, rare 1-4 times 1,023, frequent 5+ times 5,469).
+
+| Model | Overall | Unseen | Rare (1-4) | Frequent (5+) | F1 ADR / Disease / Symptom / Finding |
+|---|---|---|---|---|---|
+| Majority | 0.232 | 0.221 | 0.228 | 0.234 | 0.93 / 0.00 / 0.00 / 0.00 |
+| Concept memory | 0.436 | 0.221 | 0.492 | 0.463 | 0.94 / 0.41 / 0.08 / 0.31 |
+| TF-IDF + context | 0.466 | 0.411 | 0.394 | 0.494 | 0.91 / 0.25 / 0.39 / 0.31 |
+| Bio_ClinicalBERT frozen + logistic regression | 0.461 | 0.441 | 0.407 | 0.469 | 0.88 / 0.28 / 0.40 / 0.29 |
+
+No baseline does well on unseen or rare concepts. The next step tests whether SNOMED CT hierarchy (knowledge graph) features close this gap.
+
 ## How to run
 
     python -m venv .venv
@@ -39,6 +54,7 @@ CADEC is not redistributed here; download it from the CSIRO Data Access Portal a
     python baseline_druglib.py
     python bert_baseline.py
     python cadec_reader.py
+    python role_task.py --bert
 
 The script downloads the dataset from the UCI Machine Learning Repository. The data are not included in this repository.
 
