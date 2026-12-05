@@ -1,0 +1,59 @@
+{
+  "n_mentions": 7311,
+  "roles": {
+    "ADR": 6318,
+    "Disease": 283,
+    "Symptom": 275,
+    "Finding": 435
+  },
+  "test_bucket_sizes": {
+    "frequent_5plus": 5469,
+    "rare_1_4": 1023,
+    "unseen": 819
+  },
+  "window": 100,
+  "models": {
+    "majority": {
+      "macro_f1": 0.2318,
+      "macro_f1_by_bucket": {
+        "unseen": 0.2207,
+        "rare_1_4": 0.2282,
+        "frequent_5plus": 0.234
+      },
+      "f1_per_role": {
+        "ADR": 0.9271,
+        "Disease": 0.0,
+        "Symptom": 0.0,
+        "Finding": 0.0
+      }
+    },
+    "concept_memory": {
+      "macro_f1": 0.4363,
+      "macro_f1_by_bucket": {
+        "unseen": 0.2207,
+        "rare_1_4": 0.4919,
+        "frequent_5plus": 0.4634
+      },
+      "f1_per_role": {
+        "ADR": 0.9444,
+        "Disease": 0.4107,
+        "Symptom": 0.08,
+        "Finding": 0.3101
+      }
+    },
+    "tfidf_logreg": {
+      "macro_f1": 0.4664,
+      "macro_f1_by_bucket": {
+        "unseen": 0.4106,
+        "rare_1_4": 0.3943,
+        "frequent_5plus": 0.4941
+      },
+      "f1_per_role": {
+        "ADR": 0.9142,
+        "Disease": 0.2486,
+        "Symptom": 0.3914,
+        "Finding": 0.3114
+      }
+    }
+  }
+}
